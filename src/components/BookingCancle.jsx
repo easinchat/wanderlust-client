@@ -7,13 +7,16 @@ const BookingCancle = ({ bookingId }) => {
   const handleDelete = async () => {
     const { data: tokenData } = await authClient.getToken();
 
-    const res = await fetch(`http://localhost:5000/booking/${bookingId}`, {
-      method: "DELETE",
-      headers: {
-        "content-type": "application.json",
-        authorization: `Bearer ${tokenData?.token}`,
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_UR}/booking/${bookingId}`,
+      {
+        method: "DELETE",
+        headers: {
+          "content-type": "application.json",
+          authorization: `Bearer ${tokenData?.token}`,
+        },
       },
-    });
+    );
     const data = await res.json();
     console.log(data);
     window.location.reload();

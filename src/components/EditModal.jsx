@@ -34,13 +34,16 @@ export function EditModal({ destination }) {
     const updateDestination = Object.fromEntries(formData.entries());
 
     console.log(updateDestination);
-    const res = await fetch(`http://localhost:5000/destination/${_id}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_UR}/destination/${_id}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(updateDestination),
       },
-      body: JSON.stringify(updateDestination),
-    });
+    );
 
     const data = await res.json();
     console.log(data);

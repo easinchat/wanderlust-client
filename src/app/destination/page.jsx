@@ -2,7 +2,7 @@ import DestinationCard from "@/components/DestinationCard";
 import React from "react";
 
 const DastinationPage = async () => {
-  const res = await fetch("http://localhost:5000/destination");
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_UR}/destination`);
   const destinations = await res.json();
   console.log(destinations);
   return (

@@ -16,9 +16,12 @@ const MyBookingPage = async () => {
   const user = session?.user;
   console.log(user.id);
 
-  const res = await fetch(`http://localhost:5000/booking/${user?.id}`, {
-    headers: { authorization: `Bearer ${token}` },
-  });
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_SERVER_UR}/booking/${user?.id}`,
+    {
+      headers: { authorization: `Bearer ${token}` },
+    },
+  );
   const data = await res.json();
   return (
     <div className="container mx-auto px-4 py-8">
