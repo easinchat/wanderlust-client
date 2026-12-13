@@ -1,0 +1,79 @@
+"use client";
+import { authClient } from "@/lib/auth-client";
+import { Avatar, Button } from "@heroui/react";
+import Image from "next/image";
+import Link from "next/link";
+
+const Navbar = () => {
+  const { data: session } = authClient.useSession();
+
+  const user = session?.user;
+  // console.log(user);
+  return (
+    <nav className="flex items-center justify-between container mx-auto py-5">
+      <ul className="flex gap-3">
+        <li>
+          <Link href={"/"}>Home</Link>
+        </li>
+        <li>
+          <Link href={"/destination"}>Destination </Link>
+        </li>
+        <li>
+          <Link href={"/my-booking"}>My-Booking</Link>
+        </li>
+        <li>
+          <Link href={"/add-destination"}>Add Destination</Link>
+        </li>
+      </ul>
+
+      <div>
+        <Image
+          src={"/assets/Wanderlast.png"}
+          height={100}
+          width={150}
+          alt="logo"
+        />
+      </div>
+
+      <ul className="flex gap-3 items-center">
+        <li>
+          <Link href={"/profile"}>Profile</Link>
+        </li>
+        {user ? (
+          <div className="flex items-center gap-3">
+            <li>
+              <Avatar>
+                <Avatar.Image
+                  referrerPolicy="no-referrer"
+                  alt="John Doe"
+                  src={user?.image}
+                />
+                <Avatar.Fallback>{user?.name[0]}</Avatar.Fallback>
+              </Avatar>
+            </li>
+            <li>
+              <Button
+                onClick={async () => {
+                  await authClient.signOut();
+                }}
+              >
+                LogOut
+              </Button>
+            </li>
+          </div>
+        ) : (
+          <>
+            <li>
+              <Link href={"/login"}>Login </Link>
+            </li>
+            <li>
+              <Link href={"/register"}>Sign-Up</Link>
+            </li>
+          </>
+        )}
+      </ul>
+    </nav>
+  );
+};
+
+export default Navbar;
